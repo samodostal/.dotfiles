@@ -1,4 +1,5 @@
 ticktick
+elio-bin
 oh-my-zsh-git
 auto-cpufreq
 lazydocker

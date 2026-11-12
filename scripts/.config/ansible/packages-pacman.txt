@@ -9,6 +9,8 @@ bluez-deprecated-tools
 blueman
 network-manager-applet
 thunar
+kitty
+ttf-nerd-fonts-symbols
 nwg-displays
 reflector
 github-cli
@@ -38,6 +40,7 @@ obs-studio
 xdg-desktop-portal-hyprland
 vlc
 hyprpicker
+hyprsunset
 glow
 usbutils
 stlink
@@ -73,3 +76,4 @@ freecad
 gimp
 audacity
 yazi
+solaar
