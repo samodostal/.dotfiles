@@ -8,8 +8,17 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
 
-# Options
+# History
+HISTSIZE=200000
+SAVEHIST=100000
+setopt inc_append_history hist_ignore_all_dups hist_reduce_blanks hist_expire_dups_first
 unsetopt share_history
+
+# fzf
+if [[ -t 0 && -o zle ]]; then
+	export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --info=inline"
+	source /usr/share/fzf/key-bindings.zsh
+fi
 
 # Aliases
 alias nf="clear && fastfetch"
@@ -17,12 +26,14 @@ alias copy="wl-copy"
 alias tt="tmux-setup.sh"
 
 # PATH
-export USER_SCRIPTS=$HOME/.dotfiles/scripts/.config/shell_scripts
-export CARGO=$HOME/.cargo/bin
-export GHCUP=$HOME/.ghcup/bin
-export CABAL=$HOME/.cabal/bin
-
-export PATH=$USER_SCRIPTS:$CARGO:$GHCUP:$CABAL:$PATH
+typeset -U path PATH
+path=(
+	$HOME/.dotfiles/scripts/.config/shell_scripts
+	$HOME/.cargo/bin
+	$HOME/.ghcup/bin
+	$HOME/.cabal/bin
+	$path
+)
 
 # External
 source /usr/share/nvm/init-nvm.sh --no-use
