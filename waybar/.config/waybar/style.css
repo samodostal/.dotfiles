@@ -35,6 +35,15 @@ window#waybar {
     color: #ebdbb2;
 }
 
+#custom-spotify.paused {
+    color: #928374;
+}
+
+#custom-gta6 {
+    color: #928374;
+    margin-left: 8px;
+}
+
 #clock.date {
     margin-right: 8px;
 }
@@ -54,6 +63,19 @@ window#waybar {
     color: #928374;
 }
 
+#custom-brightness.dim,
+#custom-brightness.off {
+    color: #928374;
+}
+
+#custom-gpu.warning {
+    color: #fabd2f;
+}
+
+#custom-gpu.critical {
+    color: #fb4934;
+}
+
 #temperature.warning {
     color: #fabd2f;
 }
@@ -62,18 +84,30 @@ window#waybar {
     color: #fb4934;
 }
 
-#battery.charging,
-#battery.plugged,
-#battery.full {
-    color: #b8bb26;
+#custom-platform_profile.performance {
+    color: #fb4934;
 }
 
-#battery.warning {
+#custom-platform_profile.low-power {
+    color: #8ec07c;
+}
+
+#custom-battery.charging,
+#custom-battery.plugged,
+#custom-battery.full {
+    color: #8ec07c;
+}
+
+#custom-battery.warning {
     color: #fabd2f;
 }
 
-#battery.critical {
+#custom-battery.critical {
     color: #fb4934;
+}
+
+#custom-battery.limited {
+    color: #fabd2f;
 }
 
 .module {
@@ -90,4 +124,16 @@ window#waybar {
     color: rgba(235, 219, 178, 0.15);
     font-weight: 900;
     margin: 0 -2px;
+}
+
+#custom-server {
+    font-size: 12px;
+}
+
+#custom-server.up {
+    color: #8ec07c;
+}
+
+#custom-server.down {
+    color: #fb4934;
 }

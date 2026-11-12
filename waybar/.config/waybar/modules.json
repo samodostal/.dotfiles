@@ -18,14 +18,32 @@
       "9": []
     }
   },
+  "custom/gta6": {
+    "exec": "~/.dotfiles/scripts/.config/shell_scripts/professional-mode.sh status | grep -q '^on$' && exit 0; ~/.dotfiles/scripts/.config/shell_scripts/gta6-countdown.sh",
+    "format": "{}",
+    "interval": 30,
+    "signal": 9,
+    "tooltip": false
+  },
   "custom/spotify": {
     "format": "{}",
-    "exec": "~/.dotfiles/scripts/.config/shell_scripts/spotify-status.sh",
+    "exec": "~/.dotfiles/scripts/.config/shell_scripts/professional-mode.sh status | grep -q '^on$' && exit 0; ~/.dotfiles/scripts/.config/shell_scripts/spotify-status.sh",
+    "hide-empty-text": true,
     "interval": 1,
-    "tooltip": false
+    "signal": 9,
+    "tooltip": false,
+    "return-type": "json",
+    "escape": true,
+    "on-click": "playerctl -p spotify play-pause"
   },
   "memory": {
     "format": " {used}GB",
+    "tooltip": false
+  },
+  "custom/gpu": {
+    "exec": "~/.dotfiles/scripts/.config/shell_scripts/gpu-status.py",
+    "return-type": "json",
+    "interval": 1,
     "tooltip": false
   },
   "cpu": {
@@ -41,9 +59,11 @@
     "format": " {temperatureC}°C",
     "tooltip": false
   },
-  "backlight": {
-    "format": "{icon} {percent}%",
-    "format-icons": ["󰃜", "󰃝", "󰃞", "󰃟", "󰃠"],
+  "custom/brightness": {
+    "exec": "~/.dotfiles/scripts/.config/shell_scripts/brightness-key.sh status",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 8,
     "tooltip": false
   },
 	"pulseaudio": {
@@ -61,15 +81,17 @@
 		},
 		"tooltip": false,
 		"on-click": "~/.local/bin/sni-menu.sh pasystray pavucontrol",
-		"on-click-right": "~/.local/bin/sni-menu.sh pasystray pavucontrol"
+		"on-click-right": "~/.local/bin/sni-menu.sh pasystray pavucontrol",
+		"on-click-middle": "~/.local/bin/sni-menu.sh pasystray pavucontrol"
 	},
 	"pulseaudio#mic": {
 		"format": "{format_source}",
 		"format-source": "",
 		"format-source-muted": "",
 		"tooltip": false,
-		"on-click": "~/.local/bin/sni-menu.sh pasystray pavucontrol",
-		"on-click-right": "~/.local/bin/sni-menu.sh pasystray pavucontrol"
+		"on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+		"on-click-right": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+		"on-click-middle": "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
 	},
   "bluetooth": {
     "format": "<span font_size='large'>{icon}</span>",
@@ -85,7 +107,8 @@
     },
     "tooltip": false,
     "on-click": "~/.local/bin/sni-menu.sh blueman blueman-manager",
-    "on-click-right": "~/.local/bin/sni-menu.sh blueman blueman-manager"
+    "on-click-right": "~/.local/bin/sni-menu.sh blueman blueman-manager",
+    "on-click-middle": "~/.local/bin/sni-menu.sh blueman blueman-manager"
   },
   "custom/network": {
     "exec": "~/.local/bin/network-status.py",
@@ -94,7 +117,18 @@
     "format": "{text}",
     "tooltip": false,
     "on-click": "~/.local/bin/sni-menu.sh nm-applet nm-connection-editor",
-    "on-click-right": "~/.local/bin/sni-menu.sh nm-applet nm-connection-editor"
+    "on-click-right": "~/.local/bin/sni-menu.sh nm-applet nm-connection-editor",
+    "on-click-middle": "~/.local/bin/sni-menu.sh nm-applet nm-connection-editor"
+  },
+  "custom/server": {
+    "exec": "~/.local/bin/server-status.sh",
+    "interval": 60,
+    "return-type": "json",
+    "format": "{text}",
+    "tooltip": false,
+    "on-click": "~/.local/bin/server-menu.py",
+    "on-click-right": "~/.local/bin/server-menu.py",
+    "on-click-middle": "~/.local/bin/server-menu.py"
   },
   "custom/separator": {
     "exec": "printf '●'",
@@ -114,31 +148,40 @@
     "interval": 10,
     "tooltip": false
   },
-  "battery": {
-    "format": "{icon} {capacity}%",
-    "states": {
-      "warning": 20,
-      "critical": 10
-    },
-    "format-icons": {
-      "discharging": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-      "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
-      "full": "󰁹",
-      "plugged": "󰚥",
-      "not-charging": "󰚥",
-      "unknown": "󰂑",
-      "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-    },
+  "custom/battery": {
+    "exec": "~/.dotfiles/scripts/.config/shell_scripts/battery.py status",
+    "return-type": "json",
+    "interval": 2,
+    "signal": 7,
+    "format": "{text}",
+    "tooltip": false,
+    "on-click": "~/.dotfiles/scripts/.config/shell_scripts/battery.py toggle",
+    "on-click-right": "~/.dotfiles/scripts/.config/shell_scripts/battery.py toggle",
+    "on-click-middle": "~/.dotfiles/scripts/.config/shell_scripts/battery.py toggle"
+  },
+  "custom/platform_profile": {
+    "exec": "/usr/local/bin/toggle-platform-profile status",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "sudo -n /usr/local/bin/toggle-platform-profile",
+    "on-click-right": "sudo -n /usr/local/bin/toggle-platform-profile",
+    "on-click-middle": "sudo -n /usr/local/bin/toggle-platform-profile",
     "tooltip": false
   },
   "clock": {
     "format": "{:%H:%M:%S}",
     "interval": 1,
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "~/.local/bin/agenda-menu.py",
+    "on-click-right": "~/.local/bin/agenda-menu.py",
+    "on-click-middle": "~/.local/bin/agenda-menu.py"
   },
   "clock#date": {
     "format": "{:%d-%m}",
     "interval": 60,
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "~/.local/bin/calendar-menu.py",
+    "on-click-right": "~/.local/bin/calendar-menu.py",
+    "on-click-middle": "~/.local/bin/calendar-menu.py"
   }
 }
