@@ -8,7 +8,7 @@ out vec4 fragColor;
 const float saturation  = 1.10;
 const float contrast    = 1.04;
 const float warmth      = 0.01;
-const float brightness  = 1.02;
+const float brightness  = 1.00;
 
 vec3 rgb2hsl(vec3 c) {
     float mx = max(c.r, max(c.g, c.b));
