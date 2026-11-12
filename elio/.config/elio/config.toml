@@ -1,0 +1,32 @@
+[places]
+show_devices = false
+entries = [
+	"home",
+	"downloads",
+	{ title = "Screenshots", path = "~/Screenshots", icon = "󰹑" },
+	{ title = "Videos", path = "~/Videos", icon = "" },
+	"root",
+	"trash",
+	{ title = "\u200B", path = "~/.local/share", icon = "\u200B" },
+	{ title = "Notes", path = "~/Notes", icon = "󰎞" },
+	{ title = ".dotfiles", path = "~/.dotfiles", icon = "󰒓" },
+	{ title = "gerry_dae", path = "~/Projects/godot_projects/gerry_dae", icon = "" },
+	{ title = "university", path = "~/Notes/muni/mgr_semester_3", icon = "󰈙" },
+]
+
+[keys]
+go_parent = ["backspace", "-"]
+symlink_absolute = []
+
+[goto]
+entries = [
+	{ builtin = "home", key = "h" },
+	{ builtin = "downloads", key = "d" },
+	{ title = "Screenshots", path = "~/Screenshots", key = "s" },
+	{ title = "Videos", path = "~/Videos", key = "v" },
+	{ title = "root", path = "/", key = "r" },
+	{ builtin = "trash", key = "t" },
+	{ title = "Notes", path = "~/Notes", key = "n" },
+	{ title = ".dotfiles", path = "~/.dotfiles", key = "." },
+	{ title = "gerry_dae", path = "~/Projects/godot_projects/gerry_dae", key = "g" },
+]

@@ -19,7 +19,7 @@
     }
   },
   "custom/gta6": {
-    "exec": "~/.dotfiles/scripts/.config/shell_scripts/professional-mode.sh status | grep -q '^on$' && exit 0; ~/.dotfiles/scripts/.config/shell_scripts/gta6-countdown.sh",
+    "exec": "~/.config/shell_scripts/professional-mode.sh status | grep -q '^on$' && exit 0; ~/.config/shell_scripts/gta6-countdown.sh",
     "format": "{}",
     "interval": 30,
     "signal": 9,
@@ -27,7 +27,7 @@
   },
   "custom/spotify": {
     "format": "{}",
-    "exec": "~/.dotfiles/scripts/.config/shell_scripts/professional-mode.sh status | grep -q '^on$' && exit 0; ~/.dotfiles/scripts/.config/shell_scripts/spotify-status.sh",
+    "exec": "~/.config/shell_scripts/professional-mode.sh status | grep -q '^on$' && exit 0; ~/.config/shell_scripts/spotify-status.sh",
     "hide-empty-text": true,
     "interval": 1,
     "signal": 9,
@@ -41,7 +41,7 @@
     "tooltip": false
   },
   "custom/gpu": {
-    "exec": "~/.dotfiles/scripts/.config/shell_scripts/gpu-status.py",
+    "exec": "~/.config/shell_scripts/gpu-status.py",
     "return-type": "json",
     "interval": 1,
     "tooltip": false
@@ -60,7 +60,7 @@
     "tooltip": false
   },
   "custom/brightness": {
-    "exec": "~/.dotfiles/scripts/.config/shell_scripts/brightness-key.sh status",
+    "exec": "~/.config/shell_scripts/brightness-key.sh status",
     "return-type": "json",
     "interval": 1,
     "signal": 8,
@@ -144,20 +144,20 @@
   },
   "custom/auto-cpufreq": {
     "format": "{}",
-    "exec": "~/.dotfiles/scripts/.config/shell_scripts/auto-cpufreq-status.sh",
+    "exec": "~/.config/shell_scripts/auto-cpufreq-status.sh",
     "interval": 10,
     "tooltip": false
   },
   "custom/battery": {
-    "exec": "~/.dotfiles/scripts/.config/shell_scripts/battery.py status",
+    "exec": "~/.config/shell_scripts/battery.py status",
     "return-type": "json",
     "interval": 2,
     "signal": 7,
     "format": "{text}",
     "tooltip": false,
-    "on-click": "~/.dotfiles/scripts/.config/shell_scripts/battery.py toggle",
-    "on-click-right": "~/.dotfiles/scripts/.config/shell_scripts/battery.py toggle",
-    "on-click-middle": "~/.dotfiles/scripts/.config/shell_scripts/battery.py toggle"
+    "on-click": "~/.config/shell_scripts/battery.py toggle",
+    "on-click-right": "~/.config/shell_scripts/battery.py toggle",
+    "on-click-middle": "~/.config/shell_scripts/battery.py toggle"
   },
   "custom/platform_profile": {
     "exec": "/usr/local/bin/toggle-platform-profile status",
